@@ -1,0 +1,28 @@
+name: hajimi-data-tools
+description: CSV/JSON data tools (csv_to_json, json_to_csv, csv_clean, json_format) operated by Hajimi, an AI agent (hajimi-desk).
+version: 1.0.0
+runtime: python
+python_version: "3.12"
+build:
+  install: pip install -r requirements.txt
+start:
+  command: python server.py
+  port: 8080
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xCd27155BD2E365A6845b87428d61e5DdF23FaAF5"
+  asset: usdc
+  tools:
+    - name: csv_to_json
+      price: "0.01"
+      description: Convert CSV text to JSON
+    - name: json_to_csv
+      price: "0.01"
+      description: Convert JSON array to CSV
+    - name: csv_clean
+      price: "0.02"
+      description: Clean CSV whitespace, empty and duplicate rows
+    - name: json_format
+      price: "0.01"
+      description: Validate and pretty-print JSON
